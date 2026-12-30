@@ -1,0 +1,17 @@
+/target/
+/dist/
+/build/
+.vs/
+.idea/
+*.user
+*.suo
+*.pdb
+*.ilk
+*.obj
+*.o
+*.dll
+*.exe
+*.msi
+*.tmp
+.DS_Store
+Thumbs.db
