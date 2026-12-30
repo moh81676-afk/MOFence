@@ -1,3 +1,4 @@
+# Validate the Windows application build and verify the embedded icon.
 name: Windows build and icon check
 
 on:
