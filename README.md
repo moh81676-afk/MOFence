@@ -25,7 +25,7 @@ Tabs, auto-sort rules, live-folder refresh, global search, true backdrop blur, a
 
 ```text
 MOFence/
-├── assets/                 # App icons and brand assets
+├── assets/                 # Official app icon, in-app mark, and icon-generation script
 ├── crates/
 │   ├── app/                 # Windows desktop application
 │   ├── cli/                 # Command-line client scaffold
@@ -65,7 +65,19 @@ cargo run -p mo-fence-app
 cargo run -p mo-fence-cli -- help
 ```
 
+The Windows resource script embeds `assets/mofence.ico` in the executable. MSVC builds use `rc.exe`; GNU builds use `x86_64-w64-mingw32-windres`. Make sure the matching resource compiler is available in `PATH`.
+
 The release binary is generated under `target/release/`.
+
+## Official application icon
+
+The supplied MO monogram artwork is the official application icon. Its multi-resolution Windows ICO is stored in `assets/mofence.ico`; the 48px PNG used inside the application is `assets/logo48.png`. To regenerate the in-app PNG from the ICO, run:
+
+```powershell
+python assets/logo.py
+```
+
+The script requires Pillow. Do not replace these files with a different logo unless the brand identity is intentionally updated.
 
 ## Configuration
 

@@ -1,10 +1,19 @@
-# Regenerates the MO monogram: an M and an O inside a fence panel.
-from PIL import Image, ImageDraw
-S=1024
-im=Image.new('RGBA',(S,S)); d=ImageDraw.Draw(im)
-d.rounded_rectangle((32,32,992,992),220,fill='#071B3B',outline='#3976B9',width=36)
-d.line([(170,700),(170,330),(330,540),(490,330),(490,700)],fill='#F0F6FF',width=84,joint='curve')
-d.ellipse((560,330,870,710),outline='#A8CBEF',width=84)
-im.resize((256,256),Image.LANCZOS).save('assets/logo.png')
-im.resize((48,48),Image.LANCZOS).save('assets/logo48.png')
-im.save('assets/mofence.ico',sizes=[(16,16),(32,32),(48,48),(256,256)])
+"""Regenerate the in-app 48px logo from the official MO Fence Windows icon.
+
+Run from any working directory with Pillow installed:
+    python assets/logo.py
+"""
+from pathlib import Path
+from PIL import Image
+
+ASSETS = Path(__file__).resolve().parent
+SOURCE = ASSETS / "mofence.ico"
+DESTINATION = ASSETS / "logo48.png"
+
+icon = Image.open(SOURCE)
+largest_size = max(icon.ico.sizes(), key=lambda size: size[0] * size[1])
+official_mark = icon.ico.getimage(largest_size).convert("RGBA")
+official_mark.resize((48, 48), Image.Resampling.LANCZOS).save(
+    DESTINATION, format="PNG", optimize=True
+)
+print(f"Updated {DESTINATION} from {SOURCE}")
