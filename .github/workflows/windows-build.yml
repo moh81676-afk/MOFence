@@ -1,0 +1,50 @@
+name: Windows build and icon check
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  windows-msvc:
+    name: Build and test (Windows x64 / MSVC)
+    runs-on: windows-latest
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+
+      - name: Configure Visual Studio tools
+        uses: ilammy/msvc-dev-cmd@v1
+
+      - name: Install stable Rust
+        uses: dtolnay/rust-toolchain@stable
+
+      - name: Check workspace
+        run: cargo check --workspace --all-targets --locked
+
+      - name: Run tests
+        run: cargo test --workspace --locked
+
+      - name: Build Windows application
+        run: cargo build --release -p mo-fence-app --locked
+
+      - name: Verify application executable and icon resource
+        shell: pwsh
+        run: |
+          $exe = "target/release/mo-fence-app.exe"
+          if (!(Test-Path $exe)) {
+            throw "Expected application executable was not produced: $exe"
+          }
+
+          $headers = dumpbin /headers $exe | Out-String
+          if ($headers -notmatch "\.rsrc") {
+            throw "The Windows executable does not contain a .rsrc section; the application icon may not have been embedded."
+          }
+
+          Write-Host "Found executable: $exe"
+          Write-Host "Found PE resource section (.rsrc)."
